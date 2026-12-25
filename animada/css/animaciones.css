@@ -24,7 +24,7 @@ html.movil #portada>#tela{position:relative!important;display:block;left:0!impor
 #boton-anim{position:fixed;right:12px;bottom:10px;width:46px;height:46px;border:2px solid #fff;border-radius:50%;background:#343233;color:#fff;z-index:6;padding:0;display:grid;place-items:center;cursor:pointer}
 #boton-anim:focus-visible{outline:3px solid #F4AD15;outline-offset:3px}
 #boton-anim svg{width:20px;height:20px;fill:currentColor}
-html:not(.anim) #boton-anim .pausa,.anim #boton-anim .marcha{display:none}
+#boton-anim.parada .pausa,#boton-anim:not(.parada) .marcha{display:none}
 html:not(.js) #avance,html:not(.js) #boton-anim{display:none}
 @media print{#avance,#boton-anim{display:none!important}}
 

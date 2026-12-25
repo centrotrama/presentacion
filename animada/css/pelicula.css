@@ -1,0 +1,53 @@
+/* ---------- Pelicula: las hojas pasan solas ---------- */
+.pie .num::after{content:attr(data-n)}
+#mando{display:none}
+@media screen{
+html.peli{scrollbar-width:none} html.peli::-webkit-scrollbar{display:none}
+html.peli section:not(.activa){display:none!important}
+html.peli section{min-height:var(--alto)}
+html.movil.peli section{padding-bottom:110px!important}
+html.movil.peli #portada{min-height:var(--alto)!important;padding:0!important;display:flex;flex-direction:column}
+html.movil.peli #portada>div:not(#tela){flex:1;padding-bottom:150px!important} html.movil.peli #portada .raton{bottom:138px}
+html.peli #avance{opacity:1;right:80px}
+html.peli #avance img{animation:corre .5s ease-in-out infinite}
+html.peli.pausada #avance img{animation:none}
+html.peli.pausada .raton.ya{animation-play-state:running,paused!important}
+html.peli.pausada .marco>img,html.peli.pausada .copos i{animation-play-state:paused!important}
+#boton-anim{view-transition-name:boton} #avance{view-transition-name:avance}
+.js #mando{position:fixed;right:12px;bottom:66px;z-index:7;display:none;flex-direction:column;gap:8px;align-items:flex-end}
+.js:not(.peli) #mando,.js.peli.pausada #mando{display:flex}
+#mando div{display:flex;gap:8px} .js:not(.peli) #mando div{display:none}
+#mando button{min-width:46px;height:46px;border:2px solid #fff;border-radius:23px;background:#343233;color:#fff;font:700 16px/1 Nunito,Verdana,sans-serif;padding:0 16px;cursor:pointer}
+#mando button:focus-visible{outline:3px solid #F4AD15;outline-offset:2px}
+#mando .fl{font-size:22px;padding:0}
+/* cartela de capitulo */
+#capitulo{display:none}
+html.peli #capitulo.activa{display:flex!important;flex-direction:column;justify-content:center;background:#F4AD15;width:100%;height:var(--alto);min-height:0;padding:0 9% 12%!important;overflow:hidden}
+#capitulo .n{font-size:40px;font-weight:800} #capitulo h2{font-size:92px;margin-top:10px}
+html.ancho #capitulo h2{font-size:120px} html.ancho #capitulo .n{font-size:48px} html.movil #capitulo h2{font-size:80px}
+#capitulo .n{animation:sube .6s .35s both} #capitulo .pal{animation:palabra .65s cubic-bezier(.2,.9,.3,1.25) calc(.5s + var(--i)*110ms) both}
+#capitulo hr{width:180px;height:10px;border:0;border-radius:5px;background:#343233;margin:34px 0 0;transform-origin:0 50%;animation:raya .8s .9s cubic-bezier(.3,.7,.2,1) both}
+@keyframes raya{from{transform:scaleX(0)}}
+#capitulo img{position:absolute;left:0;bottom:7%;width:330px;animation:cruza 3.6s linear .1s both,corre .42s ease-in-out infinite}
+@keyframes cruza{from{transform:translateX(-340px)}to{transform:translateX(calc(var(--W) + 40px))}}
+/* paso de hoja y telon */
+
+::view-transition-group(root){animation-duration:1.05s}
+html.hoja::view-transition-image-pair(root){isolation:auto}
+html.hoja::view-transition-old(root),html.hoja::view-transition-new(root),html.telon::view-transition-old(root),html.telon::view-transition-new(root){mix-blend-mode:normal}
+html.hoja::view-transition-old(root){z-index:2;transform-origin:0 50%;animation:pasaHoja 1.05s cubic-bezier(.45,.05,.4,1) both}
+html.hoja::view-transition-new(root){z-index:1;animation:descubre 1.05s ease-out both}
+@keyframes pasaHoja{0%{transform:perspective(2200px) rotateY(0);filter:brightness(1)}85%{opacity:1}100%{transform:perspective(2200px) rotateY(-96deg);filter:brightness(.62);opacity:0}}
+@keyframes descubre{from{filter:brightness(.6);transform:scale(.97)}}
+html.atras.hoja::view-transition-old(root){z-index:1;animation:descubre 1.05s ease-in reverse both}
+html.atras.hoja::view-transition-new(root){z-index:2;transform-origin:0 50%;animation:pasaHoja 1.05s cubic-bezier(.45,.05,.4,1) reverse both}
+html.telon::view-transition-old(root){z-index:1;animation:quieto 1.05s both}
+html.telon::view-transition-new(root){z-index:2;animation:telon 1.05s cubic-bezier(.6,0,.2,1) both}
+@keyframes quieto{to{transform:translateX(-12%);filter:brightness(.8)}}
+@keyframes telon{from{clip-path:polygon(100% 0,100% 0,125% 100%,125% 100%)}to{clip-path:polygon(-25% 0,100% 0,125% 100%,0 100%)}}
+html.iris::view-transition-old(root){z-index:1;animation:none;mix-blend-mode:normal}
+html.iris::view-transition-new(root){z-index:2;mix-blend-mode:normal;animation:iris 1.05s cubic-bezier(.5,0,.3,1) both}
+@keyframes iris{from{clip-path:circle(0 at 50% 50%)}to{clip-path:circle(75% at 50% 50%)}}
+/* navegadores sin transiciones: fundido */
+main{transition:opacity .35s} html.funde main{opacity:0}
+}

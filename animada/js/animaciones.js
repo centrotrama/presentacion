@@ -80,15 +80,16 @@
     e.classList.add('ya');
     cifras.forEach(function (c) { if (raiz.classList.contains('anim') && (c.e === e || e.contains(c.e))) cuenta(c); });
   }
+  var ver = null;
   if (puede) {
-    var ver = new IntersectionObserver(function (l) {
+    ver = new IntersectionObserver(function (l) {
       var i = 0;
       l.filter(function (x) { return x.isIntersecting; }).forEach(function (x) {
         var e = x.target, dentro = e.parentElement.closest('.a');
         if (!dentro) e.style.setProperty('--d', Math.min(i++, 12) * 0.08 + 's');
         muestra(e); ver.unobserve(e);
       });
-    }, { rootMargin: '0px 0px -10% 0px' });
+    }, { rootMargin: '0px 0px -3% 0px' });
     $('.a', function (e) { ver.observe(e); });
     var vista = new IntersectionObserver(function (l) { l.forEach(function (x) { x.target.classList.toggle('vista', x.isIntersecting); }); });
     $('.foto,#tela', function (e) { vista.observe(e); });
@@ -96,10 +97,11 @@
 
   // Barra de avance con el raton caminante
   var av = document.getElementById('avance'), ba = av.querySelector('i'), ra = av.querySelector('span'), antes = 0, reposo, oculta, pide = false;
+  function pinta(k) { ba.style.transform = 'scaleX(' + k + ')'; ra.style.transform = 'translateX(' + k * av.clientWidth + 'px)'; }
   function avanza() {
-    pide = false;
+    pide = false; if (raiz.classList.contains('peli')) { ra.classList.remove('atras'); return; }
     var total = raiz.scrollHeight - innerHeight, y = Math.max(0, scrollY), k = total > 0 ? Math.min(1, y / total) : 0;
-    ba.style.transform = 'scaleX(' + k + ')'; ra.style.transform = 'translateX(' + k * av.clientWidth + 'px)';
+    pinta(k);
     if (Math.abs(y - antes) > 2) { ra.classList.toggle('atras', y < antes); av.classList.add('anda'); clearTimeout(reposo); reposo = setTimeout(function () { av.classList.remove('anda'); }, 260); av.classList.add('visto'); clearTimeout(oculta); oculta = setTimeout(function () { av.classList.remove('visto'); }, 1300); }
     antes = y;
     if (total - y < 6) $('#contraportada .a:not(.ya)', muestra); // el final de la pagina siempre se ve
@@ -115,11 +117,17 @@
     });
   });
 
-  var b = document.getElementById('boton-anim');
   function pon(si) {
-    raiz.classList.toggle('anim', si); b.setAttribute('aria-label', si ? 'Parar las animaciones' : 'Activar las animaciones'); b.title = b.getAttribute('aria-label');
+    raiz.classList.toggle('anim', si);
     if (!si) cifras.forEach(function (c) { c.e.textContent = c.fin; });
   }
-  b.addEventListener('click', function () { pon(!raiz.classList.contains('anim')); });
   pon(puede && !quieto); avanza();
+  // lo que necesita la pelicula (pelicula.js)
+  function de(s) { return [].slice.call(s.querySelectorAll('.a')); }
+  window.TRAMA = {
+    puede: puede, quieto: quieto, anima: pon, avance: pinta,
+    prepara: function (s) { de(s).forEach(function (e) { e.classList.remove('ya'); if (ver) ver.unobserve(e); }); cifras.forEach(function (c) { if (s.contains(c.e)) { c.hecho = false; c.e.textContent = c.fin; } }); },
+    observa: function (s) { de(s).forEach(function (e) { if (!e.classList.contains('ya') && ver) ver.observe(e); }); },
+    todo: function (s) { de(s).forEach(muestra); }
+  };
 })();

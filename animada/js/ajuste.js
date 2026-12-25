@@ -16,14 +16,16 @@
     else z = Math.min(Math.max(Math.min(w / 1700, h / 900), .5), w / 1390);
     r.classList.remove('movil', 'tableta', 'ancho'); r.classList.add(m);
     st.setProperty('--z', z);
+    st.setProperty('--alto', h / z + 'px');
     if (m === 'ancho') {
       var W = w / z, f = Math.min(W * .46, W - 1000), pad = Math.max(50, (W - f - 960) / 2);
-      st.setProperty('--f', f + 'px'); st.setProperty('--fm', f + 'px'); st.setProperty('--pad', pad + 'px'); st.setProperty('--alto', h / z + 'px'); st.setProperty('--mitad', W / 2 + 'px');
+      st.setProperty('--f', f + 'px'); st.setProperty('--fm', f + 'px'); st.setProperty('--pad', pad + 'px'); st.setProperty('--mitad', W / 2 + 'px');
     }
     if (sec) { var b = sec.getBoundingClientRect(); window.scrollBy(0, b.top + b.height * parte - h * .3); }
   }
   r.classList.add('js'); ajustar();
   document.addEventListener('DOMContentLoaded', function () { wa = 0; ajustar(); });
   addEventListener('resize', ajustar);
+  addEventListener('ajusta', function () { wa = 0; ajustar(); });
   addEventListener('orientationchange', function () { setTimeout(ajustar, 250); });
 })();
