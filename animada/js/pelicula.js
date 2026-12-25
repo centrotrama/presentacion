@@ -68,11 +68,11 @@
   function sobra() { return Math.max(0, r.scrollHeight - innerHeight); }
 
   function duracion(p) {
-    if (p.cap) return 3.5;
-    if (p.e.id === 'portada') return 7;
-    if (p.e.id === 'contraportada') return 14;
+    if (p.cap) return 2.7;
+    if (p.e.id === 'portada') return 5.5;
+    if (p.e.id === 'contraportada') return 11;
     var palabras = p.e.innerText.trim().split(/\s+/).length;
-    return Math.max(p.parte === undefined ? 6.5 : 4.4, Math.min(p.e.id === "municipios" ? 13 : 18, 2.2 + palabras / 6), sobra() / 110 + 5);
+    return Math.max(p.parte === undefined ? 5 : 3.4, Math.min(p.e.id === "municipios" ? 10 : 13, 1.6 + palabras / 8), sobra() / 110 + 5);
   }
   function monta(p) {
     hojas.concat(carta).forEach(function (h) { h.classList.remove('activa'); });

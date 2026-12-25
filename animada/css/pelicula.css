@@ -18,7 +18,7 @@ html.ancho #capitulo h2{font-size:120px} html.ancho #capitulo .n{font-size:48px}
 #capitulo .n{animation:sube .6s .35s both} #capitulo .pal{animation:palabra .65s cubic-bezier(.2,.9,.3,1.25) calc(.5s + var(--i)*110ms) both}
 #capitulo hr{width:180px;height:10px;border:0;border-radius:5px;background:#343233;margin:34px 0 0;transform-origin:0 50%;animation:raya .8s .9s cubic-bezier(.3,.7,.2,1) both}
 @keyframes raya{from{transform:scaleX(0)}}
-#capitulo img{position:absolute;left:0;bottom:7%;width:330px;animation:cruza 3.6s linear .1s both,corre .42s ease-in-out infinite}
+#capitulo img{position:absolute;left:0;bottom:7%;width:330px;animation:cruza 3.1s linear .1s both,corre .42s ease-in-out infinite}
 @keyframes cruza{from{transform:translateX(-340px)}to{transform:translateX(calc(var(--W) + 40px))}}
 /* paso de hoja y telon */
 
