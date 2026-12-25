@@ -1,0 +1,85 @@
+@font-face{font-family:Nunito;font-weight:200 1000;font-display:swap;src:url(../fuentes/nunito-latin-ext-wght-normal.woff2) format("woff2")}
+@font-face{font-family:Nunito;font-weight:200 1000;font-display:swap;src:url(../fuentes/nunito-latin-wght-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F,U+20AC}
+*{margin:0}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+:root {
+  --naranja: #F4AD15;
+  --gris: #666465;
+  --grisclaro: #A39F9E;
+  --tinta: #343233;
+  --papel: #FFFFFF;
+  --arena: #F4F1EC;
+}
+body { font-family: 'Nunito', Verdana, sans-serif; color: #343233; }
+section { background: #FFFFFF; padding: 90px; counter-increment: page; }
+h1 { font-size: 88px; font-weight: 900; line-height: 1.04; margin: 0; letter-spacing: -1px; }
+h2 { font-size: 64px; font-weight: 900; line-height: 1.06; margin: 0; letter-spacing: -0.5px; }
+h3 { font-size: 34px; font-weight: 800; line-height: 1.2; margin: 0; }
+p { font-size: 30px; line-height: 1.42; margin: 0; }
+.lead { font-size: 40px; line-height: 1.3; font-weight: 700; }
+.nota { font-size: 24px; line-height: 1.35; color: #666465; }
+.foto { position: absolute; left: 0; top: 0; width: 1080px; object-fit: cover; }
+.pie { position: absolute; left: 90px; bottom: 48px; width: 900px; display: flex; justify-content: space-between; }
+.pie p { font-size: 24px; line-height: 1.2; color: #666465; font-weight: 700; }
+.pie .num::after { content: counter(page); }
+.arena { background: #F4F1EC; }
+.oscura { background: #343233; color: #FFFFFF; }
+.oscura .pie p { color: #D5D1CC; }
+.cifras { display: grid; grid-template-columns: 1fr 1fr; gap: 36px 48px; }
+.cifras .n { font-size: 88px; font-weight: 900; line-height: 1; color: #343233; }
+.cifras .cifra { border-top: 10px solid #F4AD15; padding-top: 18px; }
+
+/* Pagina */
+body{background:#E7E3DD}
+main{display:flex;flex-direction:column;align-items:center;gap:40px;padding:40px 0}
+section{position:relative;width:1080px;height:1527px;box-sizing:border-box;overflow:hidden}
+a{color:inherit;text-underline-offset:4px}
+a:focus-visible{outline:4px solid #343233;outline-offset:4px;border-radius:6px}
+.boton{position:absolute;left:650px;top:960px;width:340px;box-sizing:border-box;background:#F4AD15;color:#343233;border-radius:28px;padding:30px 20px;text-align:center;font-size:32px;font-weight:800;line-height:1.2;text-decoration:none}
+.boton:hover{background:#FFC03A}
+
+/* Movil: el contenido se reordena en una sola columna */
+@media screen and (max-width:760px){
+main{gap:0;padding:0}
+section{width:640px;height:auto;padding:52px 44px 60px!important}
+.foto{position:static;display:block;width:640px!important;height:380px!important;margin:-52px -44px 44px}
+h1{font-size:72px} h2{font-size:56px} .lead{font-size:36px}
+#portada{padding:0!important;min-height:0}
+#portada>img:first-child{position:static!important;display:block;width:520px!important;height:234px!important;margin:50px 44px 44px}
+#portada>div:not(#tela){position:static!important;width:640px!important;height:auto!important;padding:56px 44px 64px!important;gap:44px}
+#valores>div:not(.pie):not(.foto),#comunidad>div:not(.pie):not(.foto){grid-template-columns:1fr!important}
+#infancia>div:not(.pie):not(.foto){grid-template-columns:1fr!important;gap:0!important}
+#comunidad>div img{width:552px!important;height:340px!important}
+.cifras{gap:32px 28px!important} .cifras .n{font-size:54px}
+#trayectoria p[style*="200px"],#crecimiento p[style*="200px"]{width:160px!important;font-size:30px!important}
+#territorio>div:nth-of-type(1),#territorio svg{width:552px!important;height:423px!important}
+.et{width:290px!important;flex:none}
+.barra{height:28px!important}
+#territorio .barra{max-width:190px}
+#logros>div:not(.foto)>div{gap:22px!important} #logros>div:not(.foto)>div>p{width:130px!important;font-size:38px!important}
+#calidad>div:not(.foto)>div,#reconocimientos>div:not(.foto)>div:not(.x){flex-direction:column;align-items:stretch!important;gap:18px!important;padding:14px 14px 26px!important}
+#calidad>div:not(.foto)>div>div:first-child,#reconocimientos>div:not(.foto)>div>div:first-child{width:auto!important;height:200px!important}
+#calidad>div:not(.foto)>div>div:last-child,#reconocimientos>div:not(.foto)>div>div:last-child{padding:0 14px}
+#calidad h3+p,#calidad h3+p+p,#reconocimientos h3+p+p{font-size:27px!important}
+#economia>div:nth-of-type(1){gap:24px!important}
+#economia>div:nth-of-type(1) p:first-child{font-size:34px!important}
+#contraportada h1,#contraportada>.lead,#contraportada>div:not(.foto){position:static!important;width:auto!important}
+#contraportada>.lead{margin-top:16px} #contraportada>div:not(.foto){margin-top:44px}
+#contraportada>.boton{position:static;display:block;width:auto;margin-top:44px}
+#contraportada>img[alt^="Logotipo"]{position:static!important;display:block;margin:48px 0 0 -10px}
+#administraciones .cifras{grid-template-columns:1fr 1fr!important}
+.raton{position:static!important;display:block;width:auto!important;height:130px;margin:30px 0 0 auto}
+#portada .raton{position:absolute!important;left:auto!important;top:auto!important;bottom:52px;right:28px;width:140px!important;height:auto;margin:0}
+#crecimiento .raton{margin:-118px 22px 0 auto}
+#crecimiento>div:last-of-type,#crecimiento>div[style*="F4AD15"]{padding-right:150px!important;min-height:90px;display:flex;align-items:center}
+.pie{display:none!important}
+}
+
+/* Imprimir: una pagina A4 por hoja */
+@page{size:1080px 1527px;margin:0}
+@media print{
+*{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+body{background:none} main{display:block;padding:0;zoom:1!important}
+section{height:1526.5px;break-after:page} section:last-child{break-after:auto}
+.boton{display:none}
+}
