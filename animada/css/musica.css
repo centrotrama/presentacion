@@ -1,0 +1,10 @@
+#boton-musica,#aviso-musica{display:none}
+@media screen{
+.js #boton-musica{position:fixed;right:12px;bottom:66px;width:46px;height:46px;border:2px solid #fff;border-radius:50%;background:#343233;color:#fff;z-index:6;padding:0;display:grid;place-items:center;cursor:pointer;view-transition-name:musica}
+#boton-musica svg{width:24px;height:24px;fill:currentColor} #boton-musica .tacha{display:none;stroke:#F4AD15;stroke-width:2.4;stroke-linecap:round} #boton-musica.callada .tacha{display:block}
+#boton-musica:focus-visible{outline:3px solid #F4AD15;outline-offset:3px}
+.js #mando{bottom:122px}
+.js #aviso-musica:not([hidden]){position:fixed;right:68px;bottom:71px;z-index:6;display:block;background:#343233;color:#fff;font:700 16px/1 Nunito,Verdana,sans-serif;padding:10px 16px;border-radius:18px;border:0;cursor:pointer;view-transition-name:aviso;transition:opacity .6s}
+.js #aviso-musica.breve{opacity:0;pointer-events:none}
+.js:not(.peli) #aviso-musica,.js.pausada #aviso-musica{display:none!important}
+}

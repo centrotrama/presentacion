@@ -7,7 +7,7 @@ html.peli section:not(.activa){display:none!important}
 html.peli section{min-height:var(--alto)}
 html.movil.peli section{padding-bottom:110px!important}
 html.movil.peli #portada{min-height:var(--alto)!important;padding:0!important;display:flex;flex-direction:column}
-html.movil.peli #portada>div:not(#tela){flex:1;padding-bottom:150px!important} html.movil.peli #portada .raton{bottom:138px}
+html.movil.peli #portada>div:not(#tela){flex:1;padding-bottom:215px!important} html.movil.peli #portada .raton{bottom:205px}
 html.peli #avance{opacity:1;right:80px}
 html.peli #avance img{animation:corre .5s ease-in-out infinite}
 html.peli.pausada #avance img{animation:none}
