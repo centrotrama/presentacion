@@ -1,4 +1,4 @@
-// Pelicula: pasa las hojas sola, con cartela en cada capitulo. Al final vuelve a empezar.
+// Pelicula: pasa las hojas sola, con una hoja de titulo antes de cada bloque. Al final vuelve a empezar.
 (function () {
   var r = document.documentElement, T = window.TRAMA; if (!T) return;
   var CAP = { quienes: 'Quiénes somos', trayectoria: 'Nuestro camino', personas: 'A quién acompañamos', equipo: 'Equipo y logros', calidad: 'Calidad reconocida', administraciones: 'Confianza y solvencia' };
@@ -22,7 +22,7 @@
   function monta(p) {
     hojas.concat(carta).forEach(function (h) { h.classList.remove('activa'); });
     if (p.cap) {
-      carta.innerHTML = '<p class="n">Capítulo ' + p.cap + '</p><h2>' + p.tit.split(' ').map(function (w, k) { return '<span class="pal" style="--i:' + k + '">' + w + '</span>'; }).join(' ') + '</h2><hr><img src="img/raton-corro3.png" alt="">';
+      carta.innerHTML = '<h2>' + p.tit.split(' ').map(function (w, k) { return '<span class="pal" style="--i:' + k + '">' + w + '</span>'; }).join(' ') + '</h2><hr><img src="img/raton-corro3.png" alt="">';
       carta.style.setProperty('--W', main.clientWidth + 'px');
     } else T.prepara(p.e);
     p.e.classList.add('activa'); scrollTo(0, 0);
