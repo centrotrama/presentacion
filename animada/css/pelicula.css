@@ -5,21 +5,11 @@
 html.peli{scrollbar-width:none} html.peli::-webkit-scrollbar{display:none}
 html.peli section:not(.activa){display:none!important}
 html.peli section{min-height:var(--alto)}
-html.movil.peli section{padding-bottom:110px!important}
-html.movil.peli #portada{min-height:var(--alto)!important;padding:0!important;display:flex;flex-direction:column}
-html.movil.peli #portada>div:not(#tela){flex:1;padding-bottom:215px!important} html.movil.peli #portada .raton{bottom:205px}
-html.peli #avance{opacity:1;right:80px}
 html.peli #avance img{animation:corre .5s ease-in-out infinite}
 html.peli.pausada #avance img{animation:none}
 html.peli.pausada .raton.ya{animation-play-state:running,paused!important}
 html.peli.pausada .marco>img,html.peli.pausada .copos i{animation-play-state:paused!important}
 #boton-anim{view-transition-name:boton} #avance{view-transition-name:avance}
-.js #mando{position:fixed;right:12px;bottom:66px;z-index:7;display:none;flex-direction:column;gap:8px;align-items:flex-end}
-.js:not(.peli) #mando,.js.peli.pausada #mando{display:flex}
-#mando div{display:flex;gap:8px} .js:not(.peli) #mando div{display:none}
-#mando button{min-width:46px;height:46px;border:2px solid #fff;border-radius:23px;background:#343233;color:#fff;font:700 16px/1 Nunito,Verdana,sans-serif;padding:0 16px;cursor:pointer}
-#mando button:focus-visible{outline:3px solid #F4AD15;outline-offset:2px}
-#mando .fl{font-size:22px;padding:0}
 /* cartela de capitulo */
 #capitulo{display:none}
 html.peli #capitulo.activa{display:flex!important;flex-direction:column;justify-content:center;background:#F4AD15;width:100%;height:var(--alto);min-height:0;padding:0 9% 12%!important;overflow:hidden}
@@ -50,4 +40,97 @@ html.iris::view-transition-new(root){z-index:2;mix-blend-mode:normal;animation:i
 @keyframes iris{from{clip-path:circle(0 at 50% 50%)}to{clip-path:circle(75% at 50% 50%)}}
 /* navegadores sin transiciones: fundido */
 main{transition:opacity .35s} html.funde main{opacity:0}
+
+/* ---------- Franja de abajo: los botones nunca tapan el contenido ---------- */
+.fuera{display:none!important}
+html.midiendo main{visibility:hidden}
+.js body{padding-bottom:60px} html.peli body{padding-bottom:0}
+html.peli main{height:calc(var(--alto))} html.midiendo main{height:auto}
+#franja{display:none} .js #franja{display:block;position:fixed;left:0;right:0;bottom:0;height:60px;background:#fff;box-shadow:0 -1px 0 rgba(52,50,51,.12);z-index:4;view-transition-name:franja}
+#avance{opacity:1;left:22px;right:124px;bottom:12px;z-index:5} #avance span{width:44px;margin-left:-22px} #avance img{width:44px}
+#boton-anim{right:10px;bottom:7px} .js #boton-musica{right:62px;bottom:7px}
+.js #aviso-musica:not([hidden]){right:116px;left:12px;bottom:10px;height:40px;padding:0 8px;border-radius:20px;font-size:15px}
+.js #mando{position:fixed;left:10px;right:116px;bottom:7px;height:46px;z-index:7;display:none;gap:6px;align-items:center}
+.js:not(.peli) #mando,.js.peli.pausada #mando{display:flex}
+#mando div{display:flex;gap:6px} .js:not(.peli) #mando div{display:none}
+#mando button{height:44px;border:2px solid #fff;border-radius:22px;background:#343233;color:#fff;font:700 15px/1 Nunito,Verdana,sans-serif;padding:0 14px;cursor:pointer;white-space:nowrap}
+#mando button:focus-visible{outline:3px solid #F4AD15;outline-offset:2px}
+#mando .fl{width:42px;font-size:22px;padding:0}
+.js.pausada.peli #avance,.js:not(.peli) #avance{display:none}
+@media (max-width:359px){#mando button{font-size:13px;padding:0 9px} #mando .fl{width:34px;padding:0} .js #aviso-musica:not([hidden]){font-size:13px}}
+
+/* ---------- Pelicula en el movil: hojas compactas ---------- */
+html.movil.peli section{padding:34px 40px 22px!important}
+html.movil.peli .foto{height:clamp(165px,calc(var(--alto)*.23),330px)!important;width:calc(100% + 80px)!important;margin:-34px -40px 26px;flex:none}
+html.movil.peli h2{font-size:52px;line-height:1.1}
+html.movil.peli .pie{display:none}
+html.movil.peli .raton{height:96px!important;width:auto!important;margin:10px 0 0 auto}
+html.movil.peli section>div:not(.foto):not(#tela):not(.caja){margin-top:24px!important}
+/* portada */
+html.movil.peli #portada{padding:0!important;height:var(--alto);min-height:0;display:flex;flex-direction:column}
+html.movil.peli #portada>img:first-child{flex:none;width:auto!important;height:calc(var(--alto)*.19)!important;margin:calc(var(--alto)*.03) auto calc(var(--alto)*.03) 40px;align-self:flex-start;object-fit:contain}
+html.movil.peli #portada>#tela{flex:none;height:calc(var(--alto)*.36)!important;width:100%!important}
+html.movil.peli #portada>div:not(#tela){flex:1;margin:0!important;width:100%!important;padding:34px 40px 26px!important;justify-content:space-between;gap:10px}
+html.movil.peli #portada h1{font-size:min(68px,calc(var(--alto)*.075));line-height:1.06}
+html.movil.peli #portada .raton{position:absolute;right:26px;bottom:18px;height:78px!important;margin:0}
+/* tarjetas: imagen a la izquierda y texto a la derecha */
+html.movil.peli #comunidad>div{gap:22px!important}
+html.movil.peli #comunidad>div>div{display:grid;grid-template-columns:200px 1fr;column-gap:24px;align-content:center}
+html.movil.peli #comunidad>div>div>img{width:200px!important;height:190px!important;grid-row:1/span 4}
+html.movil.peli #comunidad>div>div>*{margin-top:0!important}
+html.movil.peli #calidad>div:not(.foto)>div,html.movil.peli #reconocimientos>div:not(.foto)>div{flex-direction:row!important;align-items:center!important;gap:20px!important;padding:14px 18px!important}
+html.movil.peli #calidad>div:not(.foto)>div>div:first-child,html.movil.peli #reconocimientos>div:not(.foto)>div>div:first-child{width:170px!important;height:126px!important;flex:none!important}
+html.movil.peli #calidad .sello,html.movil.peli #reconocimientos .sello{max-width:150px;max-height:112px}
+html.movil.peli .cifras .n,html.movil.peli .cifra .n{font-size:60px}
+html.movil.peli #territorio>div:nth-of-type(1){height:min(430px,calc(var(--alto)*.4))!important}
+html.movil.peli #territorio svg{height:100%!important;width:100%!important}
+html.movil.peli #economia .cifras .n{font-size:52px}
+html.movil.peli #contraportada>img[alt^="Logotipo"]{height:120px!important;width:auto!important;margin-top:18px!important}
+html.movil section{width:100%}
+html.movil.peli section{display:flex;flex-direction:column} html.movil.peli section>*{flex-shrink:0}
+/* si sobra sitio, crece el dibujo */
+html.movil.peli:not(.midiendo) section>.foto{flex:1 0 clamp(165px,calc(var(--alto)*.23),330px);max-height:calc(var(--alto)*.48)}
+html.movil.peli .raton{align-self:flex-end} html.movil.peli #crecimiento .raton{margin:-104px 16px 0 0}
+html.movil.peli #contraportada>.boton{width:100%;box-sizing:border-box}
+html.ancho.peli section{justify-content:safe center;padding-top:36px!important;padding-bottom:30px!important}
+html.ancho.peli #portada{padding:0!important;min-height:0}
+/* movil tumbado: poca altura */
+html.ancho.bajo.peli section{padding-top:22px!important;padding-bottom:18px!important}
+html.ancho.bajo.peli #portada{padding:0!important}
+html.ancho.bajo.peli #portada>div:not(#tela){padding:26px 60px 24px!important} html.ancho.bajo.peli #portada h1{font-size:62px} html.ancho.bajo.peli #portada .raton{height:84px;bottom:18px}
+html.ancho.bajo h2{font-size:50px;line-height:1.1}
+html.ancho.bajo .raton{height:84px;margin-top:8px}
+html.ancho.bajo #comunidad>div:not(.pie){grid-template-columns:1fr 1fr!important;gap:26px 50px!important;margin-top:24px!important}
+html.ancho.bajo #comunidad>div>div{display:grid;grid-template-columns:190px 1fr;column-gap:24px;align-content:center}
+html.ancho.bajo #comunidad>div>div>img{width:190px!important;height:170px!important;grid-row:1/span 4}
+html.ancho.bajo #comunidad>div>div>*{margin-top:0!important}
+html.ancho.bajo.peli #economia{display:flex}
+html.ancho.bajo.peli #economia>div:nth-of-type(1){zoom:.8;margin-top:22px!important}
+html.ancho.bajo.peli #economia .cifras{grid-template-columns:repeat(4,1fr)!important;margin-top:26px!important}
+html.ancho.bajo #contraportada>img[alt^="Logotipo"]{display:none}
+html.ancho.bajo #contraportada .raton{margin-top:-84px}
+html.ancho.bajo #territorio>div:nth-of-type(1){max-height:calc(var(--alto) - 200px)}
+html.ancho.bajo #territorio .raton{display:none!important}
+/* tableta de pie: todo a lo ancho aunque la hoja se reduzca */
+html.tableta .foto,html.tableta #tela,html.tableta #portada>div:not(#tela){width:100%!important}
+html.tableta .raton,html.tableta #contraportada>.boton{margin-left:var(--dx)}
+html.tableta .pie .num{margin-left:0}
+html.tableta.peli #portada{height:var(--alto)} html.tableta.peli #portada>div:not(#tela){height:auto!important;bottom:0}
+html.ancho.bajo.peli #territorio{row-gap:0} html.ancho.bajo.peli #territorio>div{margin-top:12px!important}
+html.ancho.bajo.peli #territorio>div:nth-of-type(1){height:calc(var(--alto) - 235px)!important;aspect-ratio:auto;max-height:none}
+html.ancho.bajo.peli #territorio>div:nth-of-type(2)>div{margin-top:8px!important;margin-bottom:0!important}
+html.ancho.bajo.peli #territorio .et{font-size:24px!important;width:340px!important;white-space:nowrap}
+html.ancho.bajo.peli #territorio .barra{height:26px!important;width:calc((100% - 450px)*var(--p)/47)!important}
+/* tableta de pie y plegables */
+html.medio.peli section{padding:40px 56px 26px!important}
+html.medio.peli .foto{width:calc(100% + 112px)!important;margin:-40px -56px 32px}
+html.medio.peli:not(.midiendo) section>.foto{max-height:calc(var(--alto)*.5)}
+html.medio.peli #portada,html.medio.peli #capitulo{padding:0!important} html.medio.peli #capitulo.activa{padding:0 9% 12%!important}
+html.medio.peli #portada>div:not(#tela){padding:40px 56px 30px!important}
+html.medio.peli #valores>div:not(.pie):not(.foto){grid-template-columns:1fr 1fr!important}
+html.medio.peli #infancia>div:not(.pie):not(.foto){grid-template-columns:1fr 1fr!important;gap:40px!important}
+html.medio.peli #administraciones .cifras{grid-template-columns:repeat(4,1fr)!important}
+html.medio.peli .raton{height:110px!important}
+html.ancho.peli #territorio,html.ancho.peli #comunidad,html.ancho.peli #administraciones,html.ancho.peli #economia{padding-top:36px!important;padding-bottom:30px!important}
+html.ancho.bajo.peli #territorio,html.ancho.bajo.peli #comunidad,html.ancho.bajo.peli #administraciones,html.ancho.bajo.peli #economia{padding-top:22px!important;padding-bottom:18px!important}
 }
