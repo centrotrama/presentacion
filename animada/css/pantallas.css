@@ -1,0 +1,61 @@
+/* ---------- Ajuste automatico a la pantalla ----------
+   movil: una columna. tableta: pagina completa de pie. ancho: dibujo a un lado y texto al otro. */
+main{zoom:var(--z,1)}
+.foto,#tela{overflow:hidden;overflow:clip}
+.marco{position:absolute;inset:0;overflow:hidden}
+@media screen{
+section{overflow:clip}
+html.js body{background:#fff}
+html.js main{gap:0;padding:0;align-items:stretch}
+html.tableta section{width:100%}
+html.movil .barra{width:calc((100% - 380px)*var(--p)/47)!important;max-width:none!important}
+
+html.ancho section{width:100%;height:auto;min-height:var(--alto);display:flex;flex-direction:column;justify-content:center;padding:60px var(--pad) 60px calc(var(--f) + var(--pad))!important}
+html.ancho section.der{padding:60px calc(var(--f) + var(--pad)) 60px var(--pad)!important}
+html.ancho .foto{position:absolute!important;top:0!important;bottom:0;left:0!important;height:auto!important;width:var(--f)!important}
+html.ancho .der .foto{left:auto!important;right:0}
+html.ancho .foto .marco{position:sticky;top:0;inset:0 auto auto 0;height:var(--alto);width:100%}
+html.ancho .marco>img{height:106%;top:-3%;transform:translateX(calc((-100% + var(--fm))*var(--x0,.4)));width:auto;max-width:none;min-width:118%}
+html.ancho.anim .marco>img{width:auto;animation-name:recorreAncho;animation-duration:24s;animation-delay:calc(var(--x0,.4)*-24s)}
+html.ancho.anim #confianza .foto.vista .marco>img{animation:recorreAncho 24s ease-in-out calc(var(--x0,.4)*-24s) infinite alternate,traqueteo .5s ease-in-out infinite}
+html.ancho .copos{--caida:calc(var(--alto) + 60px)}
+html.ancho .pie{display:none}
+html.ancho .raton{position:static!important;width:auto!important;height:120px;margin:22px 0 0;align-self:flex-end;flex:none}
+html.ancho section>*{flex-shrink:0}
+
+/* portada */
+html.ancho #portada{padding:0!important;height:var(--alto);min-height:620px}
+html.ancho #portada>img:first-child{left:70px!important;top:5%!important;width:min(560px,38%)!important;height:27%!important;object-position:0 50%}
+html.ancho #tela{left:50%!important;top:0!important;width:50%!important;height:100%!important}
+html.ancho #tela{--fm:var(--mitad)}
+html.ancho #portada>div:not(#tela){top:37%!important;height:63%!important;width:50%!important;padding:48px 70px 44px!important}
+html.ancho #portada h1{font-size:74px}
+html.ancho #portada .raton{position:absolute!important;left:auto!important;top:auto!important;right:calc(50% + 40px);bottom:26px;height:110px;margin:0}
+/* paginas sin dibujo grande: aprovechan todo el ancho */
+html.ancho #territorio,html.ancho #comunidad,html.ancho #administraciones,html.ancho #economia{padding:60px max(80px,calc((100% - 1700px)/2))!important}
+html.ancho #territorio,html.ancho #economia{display:grid;grid-template-columns:1fr 1fr;column-gap:70px;align-content:center;align-items:center}
+html.ancho #territorio>h2,html.ancho #territorio>h2+p,html.ancho #economia>h2,html.ancho #economia>.lead{grid-column:1/-1}
+html.ancho #territorio>div:nth-of-type(1){width:100%!important;height:auto!important;aspect-ratio:900/690;max-height:calc(var(--alto) - 260px)}
+html.ancho #territorio svg{width:100%!important;height:100%!important}
+html.ancho #territorio .et{width:300px!important;flex:none}
+html.ancho #territorio .barra{width:calc((100% - 410px)*var(--p)/47)!important;flex:none}
+html.ancho #territorio .nota{align-self:start}
+html.ancho #territorio .raton,html.ancho #economia .raton{justify-self:end}
+html.ancho #comunidad>div:not(.pie){grid-template-columns:repeat(4,1fr)!important;gap:36px!important}
+html.ancho #comunidad>div img{width:100%!important;height:300px!important}
+html.ancho #administraciones>div:nth-of-type(2){display:grid!important;grid-template-columns:1fr 1fr;column-gap:60px}
+html.ancho #economia>div:nth-of-type(1){grid-column:1;grid-row:3}
+html.ancho #economia>div:nth-of-type(1)+.nota{grid-column:1;grid-row:4}
+html.ancho #economia>.cifras{grid-column:2;grid-row:3/5}
+html.ancho #economia .cifras .n{font-size:64px}
+html.ancho #economia>div:nth-of-type(1) p:first-child{font-size:36px!important}
+/* cierre */
+html.ancho #contraportada h1,html.ancho #contraportada>.lead,html.ancho #contraportada>div:not(.foto){position:static!important;width:auto!important}
+html.ancho #contraportada>.lead{margin-top:16px} html.ancho #contraportada>div:not(.foto){margin-top:36px}
+html.ancho #contraportada>.boton{position:static;align-self:flex-start;margin-top:32px}
+html.ancho #contraportada>img[alt^="Logotipo"]{position:static!important;margin:30px 0 0 -10px;height:150px!important;width:333px!important}
+html.ancho #contraportada .raton{margin-top:-110px}
+@keyframes recorreAncho{from{transform:translateX(0)}to{transform:translateX(calc(-100% + var(--fm)))}}
+/* parte del dibujo que se ve primero */
+#portada{--x0:0.3} #quienes{--x0:0.4} #mision{--x0:0.4} #valores{--x0:0.6} #trayectoria{--x0:0.5} #crecimiento{--x0:0.62} #personas{--x0:0.5} #infancia{--x0:0.4} #igualdad{--x0:0.8} #equipo{--x0:0.45} #logros{--x0:0.65} #calidad{--x0:0.6} #reconocimientos{--x0:0.5} #municipios{--x0:0.8} #confianza{--x0:0.4} #contraportada{--x0:0.25}
+}

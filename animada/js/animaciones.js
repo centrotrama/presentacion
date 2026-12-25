@@ -70,7 +70,7 @@
       s.style.cssText = h + ';left:' + (r() * 98) + '%;--x:' + (r() * 90 - 45).toFixed(0) + 'px;--v:' + dur.toFixed(1) + 's;--r:-' + (r() * dur).toFixed(1) + 's';
       c.appendChild(s);
     }
-    f.appendChild(c);
+    f.firstElementChild.appendChild(c);
   }
   lluvia('quienes', 26, 'nieve'); lluvia('trayectoria', 12, 'hojas');
   lluvia('equipo', 22, 'confeti'); lluvia('logros', 14, 'burbujas'); lluvia('municipios', 14, 'luz'); lluvia('contraportada', 12, 'hojas');

@@ -39,40 +39,46 @@ a:focus-visible{outline:4px solid #343233;outline-offset:4px;border-radius:6px}
 .boton:hover{background:#FFC03A}
 
 /* Movil: el contenido se reordena en una sola columna */
-@media screen and (max-width:760px){
-main{gap:0;padding:0}
-section{width:640px;height:auto;padding:52px 44px 60px!important}
-.foto{position:static;display:block;width:640px!important;height:380px!important;margin:-52px -44px 44px}
-h1{font-size:72px} h2{font-size:56px} .lead{font-size:36px}
-#portada{padding:0!important;min-height:0}
-#portada>img:first-child{position:static!important;display:block;width:520px!important;height:234px!important;margin:50px 44px 44px}
-#portada>div:not(#tela){position:static!important;width:640px!important;height:auto!important;padding:56px 44px 64px!important;gap:44px}
-#valores>div:not(.pie):not(.foto),#comunidad>div:not(.pie):not(.foto){grid-template-columns:1fr!important}
-#infancia>div:not(.pie):not(.foto){grid-template-columns:1fr!important;gap:0!important}
-#comunidad>div img{width:552px!important;height:340px!important}
-.cifras{gap:32px 28px!important} .cifras .n{font-size:54px}
-#trayectoria p[style*="200px"],#crecimiento p[style*="200px"]{width:160px!important;font-size:30px!important}
-#territorio>div:nth-of-type(1),#territorio svg{width:552px!important;height:423px!important}
-.et{width:290px!important;flex:none}
-.barra{height:28px!important}
-#territorio .barra{max-width:190px}
-#logros>div:not(.foto)>div{gap:22px!important} #logros>div:not(.foto)>div>p{width:130px!important;font-size:38px!important}
-#calidad>div:not(.foto)>div,#reconocimientos>div:not(.foto)>div:not(.x){flex-direction:column;align-items:stretch!important;gap:18px!important;padding:14px 14px 26px!important}
-#calidad>div:not(.foto)>div>div:first-child,#reconocimientos>div:not(.foto)>div>div:first-child{width:auto!important;height:200px!important}
-#calidad>div:not(.foto)>div>div:last-child,#reconocimientos>div:not(.foto)>div>div:last-child{padding:0 14px}
-#calidad h3+p,#calidad h3+p+p,#reconocimientos h3+p+p{font-size:27px!important}
-#economia>div:nth-of-type(1){gap:24px!important}
-#economia>div:nth-of-type(1) p:first-child{font-size:34px!important}
-#contraportada h1,#contraportada>.lead,#contraportada>div:not(.foto){position:static!important;width:auto!important}
-#contraportada>.lead{margin-top:16px} #contraportada>div:not(.foto){margin-top:44px}
-#contraportada>.boton{position:static;display:block;width:auto;margin-top:44px}
-#contraportada>img[alt^="Logotipo"]{position:static!important;display:block;margin:48px 0 0 -10px}
-#administraciones .cifras{grid-template-columns:1fr 1fr!important}
-.raton{position:static!important;display:block;width:auto!important;height:130px;margin:30px 0 0 auto}
-#portada .raton{position:absolute!important;left:auto!important;top:auto!important;bottom:52px;right:28px;width:140px!important;height:auto;margin:0}
-#crecimiento .raton{margin:-118px 22px 0 auto}
-#crecimiento>div:last-of-type,#crecimiento>div[style*="F4AD15"]{padding-right:150px!important;min-height:90px;display:flex;align-items:center}
-.pie{display:none!important}
+@media screen{
+html.movil main{gap:0;padding:0}
+html.movil section{width:640px;height:auto;padding:52px 44px 60px!important}
+html.movil .foto{position:static;display:block;width:640px!important;height:380px!important;margin:-52px -44px 44px}
+html.movil h1{font-size:72px}
+html.movil h2{font-size:56px}
+html.movil .lead{font-size:36px}
+html.movil #portada{padding:0!important;min-height:0}
+html.movil #portada>img:first-child{position:static!important;display:block;width:520px!important;height:234px!important;margin:50px 44px 44px}
+html.movil #portada>div:not(#tela){position:static!important;width:640px!important;height:auto!important;padding:56px 44px 64px!important;gap:44px}
+html.movil #valores>div:not(.pie):not(.foto),html.movil #comunidad>div:not(.pie):not(.foto){grid-template-columns:1fr!important}
+html.movil #infancia>div:not(.pie):not(.foto){grid-template-columns:1fr!important;gap:0!important}
+html.movil #comunidad>div img{width:552px!important;height:340px!important}
+html.movil .cifras{gap:32px 28px!important}
+html.movil .cifras .n{font-size:54px}
+html.movil #trayectoria p[style*="200px"],html.movil #crecimiento p[style*="200px"]{width:160px!important;font-size:30px!important}
+html.movil #territorio>div:nth-of-type(1),html.movil #territorio svg{width:552px!important;height:423px!important}
+html.movil .et{width:290px!important;flex:none}
+html.movil .barra{height:28px!important}
+html.movil #territorio .barra{max-width:190px}
+html.movil #logros>div:not(.foto)>div{gap:22px!important}
+html.movil #logros>div:not(.foto)>div>p{width:130px!important;font-size:38px!important}
+html.movil #calidad>div:not(.foto)>div,html.movil #reconocimientos>div:not(.foto)>div:not(.x){flex-direction:column;align-items:stretch!important;gap:18px!important;padding:14px 14px 26px!important}
+html.movil #calidad>div:not(.foto)>div>div:first-child,html.movil #reconocimientos>div:not(.foto)>div>div:first-child{width:auto!important;height:200px!important}
+html.movil #calidad>div:not(.foto)>div>div:last-child,html.movil #reconocimientos>div:not(.foto)>div>div:last-child{padding:0 14px}
+html.movil #calidad h3+p,html.movil #calidad h3+p+p,html.movil #reconocimientos h3+p+p{font-size:27px!important}
+html.movil #economia>div:nth-of-type(1){gap:24px!important}
+html.movil #economia>div:nth-of-type(1) p:first-child{font-size:34px!important}
+html.movil #contraportada h1,html.movil #contraportada>.lead,html.movil #contraportada>div:not(.foto){position:static!important;width:auto!important}
+html.movil #contraportada>.lead{margin-top:16px}
+html.movil #contraportada>div:not(.foto){margin-top:44px}
+html.movil #contraportada>.boton{position:static;display:block;width:auto;margin-top:44px}
+html.movil #contraportada>img[alt^="Logotipo"]{position:static!important;display:block;margin:48px 0 0 -10px}
+html.movil #administraciones .cifras{grid-template-columns:1fr 1fr!important}
+html.movil .raton{position:static!important;display:block;width:auto!important;height:130px;margin:30px 0 0 auto}
+html.movil #portada .raton{position:absolute!important;left:auto!important;top:auto!important;bottom:52px;right:28px;width:140px!important;height:auto;margin:0}
+html.movil #crecimiento .raton{margin:-118px 22px 0 auto}
+html.movil #crecimiento>div:last-of-type,html.movil #crecimiento>div[style*="F4AD15"]{padding-right:150px!important;min-height:90px;display:flex;align-items:center}
+html.movil .pie{display:none!important}
+
 }
 
 /* Imprimir: una pagina A4 por hoja */

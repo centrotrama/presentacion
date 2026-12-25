@@ -1,14 +1,18 @@
 /* ---------- Animaciones ---------- */
 .foto{overflow:hidden}
-.foto>img{position:absolute;left:0;top:-4%;width:100%;height:108%;object-fit:cover;display:block}
+.foto .marco>img{position:absolute;left:0;top:-4%;width:100%;height:108%;object-fit:cover;display:block}
 .foto .copos{position:absolute;inset:0;pointer-events:none}
-@media screen and (max-width:760px){.foto{position:relative!important;left:0!important;top:0!important}
-#contraportada{padding-bottom:130px!important}
-#crecimiento .caja{padding-right:150px!important;min-height:90px;display:flex;align-items:center}}
+@media screen{
+html.movil .foto{position:relative!important;left:0!important;top:0!important}
+html.movil #contraportada{padding-bottom:130px!important}
+html.movil #crecimiento .caja{padding-right:150px!important;min-height:90px;display:flex;align-items:center}
+}
 .raton{cursor:pointer;-webkit-tap-highlight-color:transparent}
 #tela{overflow:hidden}
-#tela>img{position:absolute;left:0;top:-4%;width:100%;height:108%;object-fit:cover}
-@media screen and (max-width:760px){#portada>#tela{position:relative!important;display:block;left:0!important;top:0!important;width:640px!important;height:420px!important;padding:0!important}}
+#tela .marco>img{position:absolute;left:0;top:-4%;width:100%;height:108%;object-fit:cover}
+@media screen{
+html.movil #portada>#tela{position:relative!important;display:block;left:0!important;top:0!important;width:640px!important;height:420px!important;padding:0!important}
+}
 .pal{display:inline-block}
 /* barra de avance: un raton camina segun se lee */
 #avance{position:fixed;left:14px;right:74px;bottom:14px;height:5px;border-radius:3px;background:rgba(52,50,51,.18);z-index:5;pointer-events:none;opacity:0;transition:opacity .4s}
@@ -49,14 +53,14 @@ html:not(.js) #avance,html:not(.js) #boton-anim{display:none}
 .anim .ya .prov{animation:prov .8s cubic-bezier(.3,1.5,.5,1) calc(.3s + var(--i)*.35s) both}
 @keyframes prov{0%{fill:#DAD6D1}45%{fill:#F4AD15;transform:scale(1.18)}100%{fill:#F4AD15}}
 /* dibujos: se recorren despacio */
-.anim .foto>img,.anim #tela>img{width:118%;animation:recorre 13s ease-in-out infinite alternate paused}
-.anim .foto.vista>img,.anim #tela.vista>img{animation-play-state:running}
+.anim .foto .marco>img,.anim #tela .marco>img{width:118%;animation:recorre 13s ease-in-out infinite alternate paused}
+.anim .foto.vista .marco>img,.anim #tela.vista .marco>img{animation-play-state:running}
 @keyframes recorre{from{transform:translateX(-1%)}to{transform:translateX(-14.2%)}}
-.anim #confianza .foto.vista>img{animation:recorre 9s ease-in-out infinite alternate,traqueteo .5s ease-in-out infinite}
+.anim #confianza .foto.vista .marco>img{animation:recorre 9s ease-in-out infinite alternate,traqueteo .5s ease-in-out infinite}
 @keyframes traqueteo{50%{translate:0 3px}}
 .copos i{position:absolute;display:none;animation:var(--k) var(--v) linear var(--r) infinite both paused}
 .anim .copos i{display:block} .anim .vista .copos i{animation-play-state:running}
-@keyframes cae{from{transform:translate(0,-40px) rotate(0)}50%{transform:translate(var(--x),200px) rotate(160deg)}to{transform:translate(0,640px) rotate(340deg)}}
+@keyframes cae{from{transform:translate(0,-40px) rotate(0)}50%{transform:translate(var(--x),calc(var(--caida,640px)*.4)) rotate(160deg)}to{transform:translate(0,var(--caida,640px)) rotate(340deg)}}
 @keyframes flota{0%{transform:translate(0,0);opacity:0}25%{opacity:1}75%{opacity:1}100%{transform:translate(var(--x),-190px);opacity:0}}
 @keyframes luz{0%,100%{opacity:0;transform:none}50%{opacity:1;transform:translate(var(--x),-40px)}}
 /* ratones: entrada con transform, vida propia con translate y rotate */
