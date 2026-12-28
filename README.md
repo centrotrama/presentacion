@@ -4,6 +4,8 @@ Presentación institucional de la Asociación Centro Trama, para leer en el móv
 
 - Dirección: https://centrotrama.github.io/presentacion/
 - `index.html`: la presentación
+- `animada/`: la presentación animada, con música
+- `breve/`: la presentación breve, de menos de un minuto
 - `presentacion-de-trama.pdf`: versión en PDF, A4
 
 Los dibujos, los logotipos y los textos pertenecen a la Asociación Centro Trama o a las entidades que los otorgan.

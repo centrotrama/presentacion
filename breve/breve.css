@@ -1,0 +1,97 @@
+@font-face{font-family:Nunito;font-weight:200 1000;font-display:swap;src:url(../animada/fuentes/nunito-latin-ext-wght-normal.woff2)}
+@font-face{font-family:Nunito;font-weight:200 1000;font-display:swap;src:url(../animada/fuentes/nunito-latin-wght-normal.woff2);unicode-range:U+0000-00FF,U+2000-206F,U+20AC}
+*{box-sizing:border-box;margin:0}
+/* --u: unidad que crece con la pantalla; --p: un pulso de la musica */
+:root{--p:.5172s;--fr:58px;--alto:calc(100vh - var(--fr));--u:min(1vw,calc(var(--alto)/165))}
+@supports(height:100dvh){:root{--alto:calc(100dvh - var(--fr))}}
+@media(min-aspect-ratio:1/1){:root{--u:min(calc(var(--alto)/100),.6vw)}}
+html,body{height:100%;overflow:hidden;background:#fff;font-family:Nunito,Verdana,sans-serif;color:#343233}
+#cine{position:absolute;left:0;top:0;right:0;height:var(--alto);overflow:hidden;background:#F4AD15}
+.e{position:absolute;inset:0;overflow:hidden;visibility:hidden;background:#fff}
+.e.on,.e.sale{visibility:visible}
+.naranja{background:#F4AD15}.negro{background:#343233;color:#fff}.gris{background:#F4F1EC}.verde{background:#147A86;color:#fff}.blanco{background:#fff}
+h1,h2,.giga{font-weight:900;line-height:1.06;letter-spacing:-.01em;text-wrap:balance}
+h1{font-size:calc(var(--u)*11.4)} h2{font-size:calc(var(--u)*8.6)}
+.giga{font-size:calc(var(--u)*27);line-height:.95;font-variant-numeric:tabular-nums} .nar{color:#C97F00}
+/* de pie: dibujo arriba y texto abajo */
+.foto{position:absolute;left:0;top:0;width:100%;height:52%;overflow:hidden}
+.foto img{width:100%;height:100%;object-fit:cover;display:block}
+.pan{position:absolute;left:0;bottom:0;width:100%;height:48%;padding:calc(var(--u)*7);display:flex;flex-direction:column;justify-content:center;gap:calc(var(--u)*3)}
+.rat{position:absolute;right:calc(var(--u)*6);bottom:calc(var(--u)*4);height:calc(var(--u)*17);width:auto}
+.portada .foto{top:22%;height:38%} .portada .pan.blanco{top:0;bottom:auto;height:22%;padding:calc(var(--u)*4)} .portada .pan.naranja{height:40%;justify-content:flex-start}
+.logo{height:100%;max-height:calc(var(--u)*34);max-width:100%;object-fit:contain;object-position:0 50%;align-self:flex-start}
+.cab{padding:calc(var(--u)*8) calc(var(--u)*7) 0}
+.mosaico{position:absolute;left:0;right:0;bottom:0;top:calc(var(--u)*33);display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:1fr;gap:calc(var(--u)*1.4);padding:0 calc(var(--u)*1.4) calc(var(--u)*1.4)}
+.mosaico figure{position:relative;overflow:hidden;border-radius:calc(var(--u)*3)} .mosaico img{width:100%;height:100%;object-fit:cover;display:block;position:absolute}
+.mosaico figcaption{position:absolute;left:0;right:0;bottom:0;background:#F4AD15;font-weight:800;font-size:calc(var(--u)*4.7);line-height:1.12;padding:calc(var(--u)*1.8) calc(var(--u)*3)}
+.mapa{position:absolute;left:4%;right:4%;top:3%;height:54%} .mapa svg{width:100%;height:100%}
+.txt{position:absolute;left:0;bottom:0;width:100%;height:42%;padding:0 calc(var(--u)*7);display:flex;flex-direction:column;gap:calc(var(--u)*2)}
+.palabra{position:absolute;inset:0;display:grid;place-items:center;font-weight:900;font-size:calc(var(--u)*13.4);letter-spacing:-.02em}
+.palabra .rat{right:50%;margin-right:calc(var(--u)*-11);bottom:16%;height:calc(var(--u)*24)}
+.cif{list-style:none;padding:0;display:grid;gap:calc(var(--u)*1.6);font-size:calc(var(--u)*5.4);font-weight:700;line-height:1.1} .cif li{display:grid;grid-template-columns:calc(var(--u)*18) 1fr;align-items:center} .cif b{font-size:calc(var(--u)*13);font-weight:900;color:#F4AD15;line-height:1;font-variant-numeric:tabular-nums}
+.sellos{position:absolute;left:calc(var(--u)*6);right:calc(var(--u)*6);top:calc(var(--u)*24);bottom:calc(var(--u)*6);display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:1fr;gap:calc(var(--u)*3)}
+.sellos figure{background:#fff;border-radius:calc(var(--u)*4);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(var(--u)*2);padding:calc(var(--u)*3);min-height:0} .sellos img{flex:1;min-height:0;width:86%;object-fit:contain} .sellos figcaption{font-weight:800;font-size:calc(var(--u)*4.3);text-align:center;line-height:1.1}
+.barras{position:absolute;left:calc(var(--u)*7);right:calc(var(--u)*7);top:calc(var(--u)*30);bottom:calc(var(--u)*32);display:grid;grid-template-columns:repeat(3,1fr);gap:calc(var(--u)*4)}
+.barras div{display:flex;flex-direction:column;justify-content:flex-end;text-align:center;font-weight:800;font-size:calc(var(--u)*5.4);gap:calc(var(--u)*1.6);min-height:0} .barras i{display:block;flex:none;height:calc(var(--H)*var(--h));background:#343233;border-radius:calc(var(--u)*3) calc(var(--u)*3) 0 0} .barras b{font-weight:900;font-size:calc(var(--u)*6.2)}
+.pie2{position:absolute;left:calc(var(--u)*7);bottom:calc(var(--u)*8);width:62%;font-weight:700;font-size:calc(var(--u)*5);line-height:1.2}
+.cierre .pan{gap:calc(var(--u)*2.4);height:58%} .cierre .foto{height:42%} .cierre .logo{height:calc(var(--u)*25)} .cierre .rat{bottom:auto;top:calc(var(--u)*-12);height:calc(var(--u)*13)}
+.web{font-weight:800;font-size:calc(var(--u)*6.4)} .web a{color:inherit}
+.fin{display:flex;flex-wrap:wrap;gap:10px} .fin button,.fin .bt{font:800 max(15px,calc(var(--u)*4)) Nunito,Verdana,sans-serif;padding:.7em 1.1em;border-radius:2em;border:2px solid #343233;background:#fff;color:#343233;text-decoration:none;cursor:pointer} .fin .bt{background:#343233;color:#fff}
+/* apaisado: dibujo a un lado y texto al otro */
+@media(min-aspect-ratio:1/1){
+.foto{width:54%;height:100%} .pan{width:46%;height:100%;left:auto;right:0;padding:calc(var(--u)*7)} .der .foto{left:auto;right:0} .der .pan{right:auto;left:0}
+.portada .foto{top:0;height:100%;left:46%} .portada .pan.blanco{left:0;right:auto;height:36%;padding:calc(var(--u)*6)} .portada .pan.naranja{left:0;right:auto;height:64%}
+h1{font-size:calc(var(--u)*10.4)} .giga{font-size:calc(var(--u)*25)}
+.cab{text-align:center} .mosaico{grid-template-columns:repeat(3,1fr);top:calc(var(--u)*21)}
+.mapa{left:2%;right:auto;width:54%;top:4%;height:92%} .txt{left:auto;right:0;width:44%;height:100%;justify-content:center;padding:0 calc(var(--u)*6) 0 0}
+.palabra{font-size:calc(var(--u)*23)} .palabra .rat{bottom:9%}
+.sellos{grid-template-columns:repeat(3,1fr);left:14%;right:14%;top:calc(var(--u)*23)}
+.barras{left:22%;right:22%;top:calc(var(--u)*24);bottom:calc(var(--u)*20)} .pie2{left:0;width:100%;text-align:center;bottom:calc(var(--u)*7)}
+.cierre .pan,.cierre .foto{height:100%} .cierre .rat{top:auto;bottom:calc(var(--u)*3);right:calc(var(--u)*5)} .cierre .logo{height:calc(var(--u)*22)}
+}
+/* ---------- movimiento ---------- */
+.on .p{display:inline-block;animation:pal .5s cubic-bezier(.2,.9,.3,1.35) calc(var(--d,0)*var(--p) + .12s) both}
+.p{display:inline-block;font-weight:inherit}
+@keyframes pal{from{opacity:0;transform:translateY(.8em) rotate(7deg) scale(.8)}}
+.on .foto img,.sale .foto img{animation:zoom 7s ease-out both} .on.der .foto img,.sale.der .foto img{animation-name:zoom2}
+@keyframes zoom{from{transform:scale(1.22) translateX(3.5%)}to{transform:scale(1.04) translateX(-1.5%)}} @keyframes zoom2{from{transform:scale(1.05) translateX(-2%)}to{transform:scale(1.24) translateX(3.5%)}}
+.on .pan{animation:panel .55s cubic-bezier(.2,.8,.2,1) both} @keyframes panel{from{transform:translateY(38%)}}
+.on .giga{animation:golpe .55s cubic-bezier(.2,1.4,.4,1) .08s both} @keyframes golpe{from{opacity:0;transform:scale(.3);transform-origin:0 100%}}
+.on .sube{animation:sube .5s cubic-bezier(.2,.9,.3,1.2) calc(var(--d,0)*var(--p) + .1s) both} @keyframes sube{from{opacity:0;transform:translateY(40%)}}
+.on .asoma{animation:asoma .5s cubic-bezier(.3,1.5,.5,1) calc(2.6*var(--p)) both,bote var(--p) ease-in-out calc(3.6*var(--p)) infinite alternate} @keyframes asoma{from{opacity:0;transform:translateY(130%)}}
+@keyframes bote{from{translate:0 0;scale:1.04 .94}to{translate:0 -16%;scale:.97 1.04}}
+.on .corre{animation:corre 1.9s cubic-bezier(.2,.6,.3,1) .5s both,bote calc(var(--p)/2) ease-in-out .5s infinite alternate} @keyframes corre{from{transform:translateX(-100vw)}}
+.on .pasea{animation:corre 2.6s cubic-bezier(.2,.6,.3,1) .6s both,bote var(--p) ease-in-out .6s infinite alternate}
+.on .mosaico figure{animation:ficha .45s cubic-bezier(.2,1.2,.3,1) calc(var(--d)*var(--p)) both} @keyframes ficha{from{opacity:0;transform:scale(.5) rotate(-5deg)}} .mosaico figure:nth-child(even){--r:1}
+.on .mosaico img{animation:zoom 7s ease-out calc(var(--d)*var(--p)) both}
+.on .sellos figure{animation:sello .42s cubic-bezier(.3,1.3,.5,1) calc(var(--d)*var(--p)) both} @keyframes sello{from{opacity:0;transform:scale(1.9) rotate(-12deg)}50%{opacity:1}}
+.on .cif li{animation:sube .4s cubic-bezier(.2,.9,.3,1.3) calc(var(--d)*var(--p)) both}
+.on .barras i{animation:barra .7s cubic-bezier(.2,.9,.2,1) calc(var(--d)*var(--p)) both} @keyframes barra{from{clip-path:inset(100% 0 0 0)}to{clip-path:inset(0)}}
+.on .barras b{animation:sube .4s ease-out 1s both}
+.pv{fill:#F4AD15;transform-box:fill-box;transform-origin:center} .on .pv{animation:prov .55s cubic-bezier(.3,1.6,.5,1) calc(.35s + var(--k)*.18s) both} @keyframes prov{0%{fill:#DAD6D1}50%{fill:#F4AD15;transform:scale(1.25)}100%{fill:#F4AD15}}
+.on .palabra{animation:telon .34s cubic-bezier(.5,0,.1,1) calc(var(--d)*var(--p)) both} .on .palabra:first-child{animation:none} .on .palabra span{animation:golpe2 .45s cubic-bezier(.2,1.5,.4,1) calc(var(--d)*var(--p) + .08s) both} @keyframes golpe2{from{opacity:0;transform:scale(2.2)}}
+@keyframes telon{from{clip-path:polygon(100% 0,100% 0,130% 100%,130% 100%)}to{clip-path:polygon(-30% 0,100% 0,130% 100%,0 100%)}} .palabra:nth-child(even){--v:1}
+.on .bota{animation:asoma .4s cubic-bezier(.3,1.5,.5,1) calc(var(--d)*var(--p) + .14s) both,bote calc(var(--p)/2) ease-in-out calc(var(--d)*var(--p) + .5s) infinite alternate}
+.on[data-ent=izq]{animation:telon .5s cubic-bezier(.6,0,.15,1) both}
+.on[data-ent=der]{animation:telon2 .5s cubic-bezier(.6,0,.15,1) both} @keyframes telon2{from{clip-path:polygon(-30% 0,-30% 0,0 100%,0 100%)}to{clip-path:polygon(-30% 0,100% 0,130% 100%,0 100%)}}
+.on[data-ent=aba]{animation:telon3 .5s cubic-bezier(.6,0,.15,1) both} @keyframes telon3{from{clip-path:polygon(0 100%,100% 125%,100% 125%,0 125%)}to{clip-path:polygon(0 -25%,100% 0,100% 125%,0 125%)}}
+.on[data-ent=cir]{animation:iris .55s cubic-bezier(.5,0,.2,1) both} @keyframes iris{from{clip-path:circle(0 at 50% 50%)}to{clip-path:circle(75% at 50% 50%)}}
+/* franja */
+#franja{position:fixed;left:0;right:0;bottom:0;height:var(--fr);background:#fff;z-index:50}
+#via{position:absolute;left:24px;right:126px;bottom:12px;height:5px;border-radius:3px;background:#DAD6D1} #via i{display:block;height:100%;border-radius:3px;background:#F4AD15;transform-origin:0 50%;transform:scaleX(0)} #via img{position:absolute;left:0;bottom:3px;width:44px;margin-left:-22px}
+#franja button{position:absolute;bottom:6px;height:46px;width:46px;border:0;border-radius:23px;background:#343233;color:#fff;display:grid;place-items:center;padding:0;cursor:pointer;font:700 15px/1 Nunito,Verdana,sans-serif} #franja button:focus-visible,.fin :focus-visible,.web a:focus-visible{outline:3px solid #F4AD15;outline-offset:2px}
+#franja #pausa{right:10px} #franja #musica{right:64px} #franja svg{width:22px;height:22px;fill:currentColor} #musica .tacha{display:none;stroke:#F4AD15;stroke-width:2.4;stroke-linecap:round} #musica.callada .tacha{display:block}
+#pausa .pm,.quieta #pausa .pp{display:none} .quieta #pausa .pm{display:block}
+#franja #aviso{left:12px;right:120px;width:auto} #franja #aviso[hidden]{display:none}
+
+/* ajustes de cada escena */
+#s10{--H:calc(var(--u)*72)}
+#s6 .rat{bottom:auto;top:calc(var(--u)*7)}
+#s8 .foto{height:43%} #s8 .pan{height:57%;justify-content:center}
+.cierre h1{font-size:calc(var(--u)*9.8)} .cierre .logo{height:calc(var(--u)*21)} .fin button,.fin .bt{font-size:max(14px,calc(var(--u)*3.7));padding:.7em .95em}
+@media(min-aspect-ratio:1/1){
+#s10{--H:calc(var(--u)*42)}
+#s8 .foto,#s8 .pan{height:100%}
+#s6 .rat{top:auto;bottom:calc(var(--u)*5)}
+.cierre .rat{right:calc(100% + var(--u)*5);bottom:calc(var(--u)*4);height:calc(var(--u)*15)} .cierre .pan{overflow:visible}
+}
