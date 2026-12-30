@@ -10,3 +10,4 @@ Presentación institucional de la Asociación Centro Trama, para leer en el móv
 - `presentacion-de-trama.pdf`: versión en PDF, A4
 
 Los dibujos, los logotipos y los textos pertenecen a la Asociación Centro Trama o a las entidades que los otorgan.
+- `musica/`: músicas de fondo originales que se pueden elegir en Imagen corporativa
