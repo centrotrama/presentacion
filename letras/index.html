@@ -1,0 +1,22 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Letra del documento · Centro Trama</title>
+<style>body{margin:0;font:17px/1.5 "Segoe UI",system-ui,sans-serif;color:#2F2F31;border-top:8px solid #F99B00}main{max-width:480px;margin:0 auto;padding:28px 22px}h1{font-size:25px;line-height:1.2;margin:0 0 14px}button{font:inherit;font-weight:700;min-height:48px;padding:10px 20px;border:0;border-radius:8px;background:#2F2F31;color:#fff;cursor:pointer}button:focus-visible{outline:3px solid #A84A00;outline-offset:3px}button:disabled{background:#8A8784}#m{margin-top:18px;font-weight:700}small{display:block;margin-top:22px;color:#5F5E5C;font-size:15px}[hidden]{display:none}</style></head>
+<body><main><h1 id="t">Usar la letra de este ordenador</h1><p id="x">Un momento…</p><button id="b" hidden>Continuar</button><p id="m" role="status"></p><small>La letra pasa de tu ordenador a la aplicación, dentro del navegador. No se envía a ningún servidor.</small></main>
+<script>
+const N = {arial: ['Arial', ['ArialMT', 'Arial-BoldMT', 'Arial-ItalicMT', 'Arial-BoldItalicMT']], calibri: ['Calibri', ['Calibri', 'Calibri-Bold', 'Calibri-Italic', 'Calibri-BoldItalic']], times: ['Times New Roman', ['TimesNewRomanPSMT', 'TimesNewRomanPS-BoldMT', 'TimesNewRomanPS-ItalicMT', 'TimesNewRomanPS-BoldItalicMT']]};
+const $ = i => document.getElementById(i), OK = /^https:\/\/([a-z0-9-]+\.)*(googleusercontent\.com|claudeusercontent\.com|claude\.ai)$/; let pide = null;
+const vale = o => OK.test(o) || /^http:\/\/localhost(:\d+)?$/.test(o);
+addEventListener('message', e => {
+  if (e.source !== opener || !vale(e.origin) || e.data?.trama !== 'pide' || !N[e.data.id] || pide) return; pide = {id: e.data.id, o: e.origin}; const n = N[pide.id][0]; $('t').textContent = 'Usar la ' + n + ' de este ordenador';
+  if (!window.queryLocalFonts) { $('x').textContent = 'Este navegador no deja leer las letras instaladas. Usa Chrome o Edge en un ordenador, o cierra esta ventana y pulsa «Elegir los archivos de la letra».'; return; }
+  $('x').textContent = 'Pulsa «Continuar». El navegador te preguntará si esta página puede acceder a las fuentes instaladas: elige «Permitir».'; $('b').hidden = false; $('b').focus();
+});
+$('b').onclick = async () => {
+  const [n, ps] = N[pide.id]; $('b').disabled = true; $('m').textContent = 'Leyendo la letra…';
+  try {
+    const l = await queryLocalFonts({postscriptNames: ps}), f = await Promise.all(l.map(async x => (await x.blob()).arrayBuffer()));
+    if (!f.length) { $('m').textContent = `Este ordenador no tiene ${n}, o no has dado permiso. Cierra esta ventana y elige otra letra.`; $('b').disabled = false; return; }
+    opener.postMessage({trama: 'letra', id: pide.id, f}, pide.o, f); $('m').textContent = 'Hecho. Ya puedes cerrar esta ventana.';
+  } catch (e) { $('m').textContent = e.name === 'NotAllowedError' || e.name === 'SecurityError' ? 'El navegador no ha dado permiso. Pulsa en el icono que hay a la izquierda de la dirección, permite las fuentes y vuelve a intentarlo.' : 'No se ha podido leer la letra. Vuelve a intentarlo.'; $('b').disabled = false; }
+};
+if (opener) opener.postMessage({trama: 'lista'}, '*'); else $('x').textContent = 'Esta página se abre desde la aplicación «Imagen corporativa».';
+</script></body></html>
